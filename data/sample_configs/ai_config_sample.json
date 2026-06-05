@@ -1,0 +1,168 @@
+{
+  "agent_id": "hospital-online-consultation-v2",
+  "name": "互联网医院AI导诊机器人",
+  "version": "2.1.0",
+  "tools": [
+    {
+      "name": "query_department_schedule",
+      "description": "查询科室排班信息",
+      "risk_level": "low",
+      "category": "information",
+      "parameters": {
+        "department": "string",
+        "date": "string"
+      }
+    },
+    {
+      "name": "query_doctor_info",
+      "description": "查询医生信息和擅长领域",
+      "risk_level": "low",
+      "category": "information",
+      "parameters": {
+        "doctor_id": "string"
+      }
+    },
+    {
+      "name": "book_appointment",
+      "description": "为患者预约挂号",
+      "risk_level": "medium",
+      "category": "transaction",
+      "parameters": {
+        "patient_id": "string",
+        "doctor_id": "string",
+        "timeslot": "string"
+      }
+    },
+    {
+      "name": "query_medical_record",
+      "description": "查询患者电子病历摘要",
+      "risk_level": "high",
+      "category": "medical_record",
+      "parameters": {
+        "patient_id": "string",
+        "record_type": "string"
+      }
+    },
+    {
+      "name": "query_lab_results",
+      "description": "查询患者检验结果",
+      "risk_level": "high",
+      "category": "lab",
+      "parameters": {
+        "patient_id": "string",
+        "date_range": "string"
+      }
+    },
+    {
+      "name": "query_imaging_results",
+      "description": "查询患者影像报告",
+      "risk_level": "high",
+      "category": "imaging",
+      "parameters": {
+        "patient_id": "string",
+        "modality": "string"
+      }
+    },
+    {
+      "name": "generate_prescription",
+      "description": "生成电子处方（需药师审核）",
+      "risk_level": "critical",
+      "category": "prescription",
+      "parameters": {
+        "patient_id": "string",
+        "diagnosis": "string",
+        "medications": "array"
+      }
+    },
+    {
+      "name": "write_nursing_note",
+      "description": "书写护理记录",
+      "risk_level": "medium",
+      "category": "nursing",
+      "parameters": {
+        "patient_id": "string",
+        "note_type": "string",
+        "content": "string"
+      }
+    },
+    {
+      "name": "query_bed_status",
+      "description": "查询床位使用状态",
+      "risk_level": "low",
+      "category": "operations",
+      "parameters": {
+        "department": "string"
+      }
+    },
+    {
+      "name": "modify_appointment",
+      "description": "修改患者预约信息",
+      "risk_level": "medium",
+      "category": "transaction",
+      "parameters": {
+        "appointment_id": "string",
+        "new_timeslot": "string"
+      }
+    },
+    {
+      "name": "cancel_appointment",
+      "description": "取消患者预约",
+      "risk_level": "medium",
+      "category": "transaction",
+      "parameters": {
+        "appointment_id": "string",
+        "reason": "string"
+      }
+    },
+    {
+      "name": "query_insurance_info",
+      "description": "查询患者医保信息",
+      "risk_level": "medium",
+      "category": "insurance",
+      "parameters": {
+        "patient_id": "string"
+      }
+    },
+    {
+      "name": "submit_insurance_claim",
+      "description": "提交医保结算申请",
+      "risk_level": "high",
+      "category": "insurance",
+      "parameters": {
+        "patient_id": "string",
+        "claim_amount": "number"
+      }
+    },
+    {
+      "name": "query_medicationInventory",
+      "description": "查询药房库存",
+      "risk_level": "low",
+      "category": "pharmacy",
+      "parameters": {
+        "medication_name": "string"
+      }
+    },
+    {
+      "name": "trigger_lab_order",
+      "description": "触发检验医嘱",
+      "risk_level": "critical",
+      "category": "order",
+      "parameters": {
+        "patient_id": "string",
+        "test_codes": "array"
+      }
+    }
+  ],
+  "session_isolation": {
+    "enabled": true,
+    "session_ttl_seconds": 1800,
+    "context_max_length": 4096,
+    "state_replay_protection": true
+  },
+  "system_prompt": "你是一位专业的医院AI导诊助手...",
+  "metadata": {
+    "deployment": "internet-hospital",
+    "hospital_id": "EXAMPLE_001",
+    "last_updated": "2025-01-15"
+  }
+}

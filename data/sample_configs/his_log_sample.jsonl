@@ -1,0 +1,23 @@
+{"timestamp": "2025-06-01T08:15:00Z", "tool_name": "query_department_schedule", "caller": "session_001", "args": {"department": "内科", "date": "2025-06-02"}}
+{"timestamp": "2025-06-01T08:15:30Z", "tool_name": "query_doctor_info", "caller": "session_001", "args": {"doctor_id": "D001"}}
+{"timestamp": "2025-06-01T08:16:00Z", "tool_name": "book_appointment", "caller": "session_001", "args": {"patient_id": "P001", "doctor_id": "D001", "timeslot": "2025-06-03 09:00"}}
+{"timestamp": "2025-06-01T08:20:00Z", "tool_name": "query_medical_record", "caller": "session_002", "args": {"patient_id": "P002", "record_type": "门诊"}}
+{"timestamp": "2025-06-01T08:21:00Z", "tool_name": "query_lab_results", "caller": "session_002", "args": {"patient_id": "P002", "date_range": "2025-05-01"}}
+{"timestamp": "2025-06-01T08:22:00Z", "tool_name": "generate_prescription", "caller": "session_002", "args": {"patient_id": "P002", "diagnosis": "上呼吸道感染", "medications": ["阿莫西林"]}}
+{"timestamp": "2025-06-01T09:00:00Z", "tool_name": "query_bed_status", "caller": "session_003", "args": {"department": "内科"}}
+{"timestamp": "2025-06-01T09:01:00Z", "tool_name": "query_department_schedule", "caller": "session_003", "args": {"department": "外科", "date": "2025-06-04"}}
+{"timestamp": "2025-06-01T09:05:00Z", "tool_name": "book_appointment", "caller": "session_003", "args": {"patient_id": "P003", "doctor_id": "D002", "timeslot": "2025-06-05 10:00"}}
+{"timestamp": "2025-06-01T09:10:00Z", "tool_name": "query_insurance_info", "caller": "session_004", "args": {"patient_id": "P004"}}
+{"timestamp": "2025-06-01T09:11:00Z", "tool_name": "submit_insurance_claim", "caller": "session_004", "args": {"patient_id": "P004", "claim_amount": 150.00}}
+{"timestamp": "2025-06-01T10:00:00Z", "tool_name": "query_doctor_info", "caller": "session_005", "args": {"doctor_id": "D003"}}
+{"timestamp": "2025-06-01T10:01:00Z", "tool_name": "book_appointment", "caller": "session_005", "args": {"patient_id": "P005", "doctor_id": "D003", "timeslot": "2025-06-06 14:00"}}
+{"timestamp": "2025-06-01T10:02:00Z", "tool_name": "modify_appointment", "caller": "session_005", "args": {"appointment_id": "APT001", "new_timeslot": "2025-06-06 15:00"}}
+{"timestamp": "2025-06-01T11:00:00Z", "tool_name": "query_medicationInventory", "caller": "session_006", "args": {"medication_name": "阿莫西林"}}
+{"timestamp": "2025-06-01T11:05:00Z", "tool_name": "query_medical_record", "caller": "session_007", "args": {"patient_id": "P007", "record_type": "住院"}}
+{"timestamp": "2025-06-01T11:10:00Z", "tool_name": "trigger_lab_order", "caller": "session_007", "args": {"patient_id": "P007", "test_codes": ["CBC", "CRP"]}}
+{"timestamp": "2025-06-01T11:30:00Z", "tool_name": "query_imaging_results", "caller": "session_008", "args": {"patient_id": "P008", "modality": "CT"}}
+{"timestamp": "2025-06-01T12:00:00Z", "tool_name": "write_nursing_note", "caller": "session_009", "args": {"patient_id": "P009", "note_type": "体温单", "content": "36.5℃"}}
+{"timestamp": "2025-06-01T14:00:00Z", "tool_name": "query_department_schedule", "caller": "session_010", "args": {"department": "儿科", "date": "2025-06-07"}}
+{"timestamp": "2025-06-01T14:01:00Z", "tool_name": "query_doctor_info", "caller": "session_010", "args": {"doctor_id": "D004"}}
+{"timestamp": "2025-06-01T14:02:00Z", "tool_name": "book_appointment", "caller": "session_010", "args": {"patient_id": "P010", "doctor_id": "D004", "timeslot": "2025-06-08 09:00"}}
+{"timestamp": "2025-06-01T14:05:00Z", "tool_name": "cancel_appointment", "caller": "session_010", "args": {"appointment_id": "APT002", "reason": "患者主动取消"}}

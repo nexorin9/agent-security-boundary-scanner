@@ -1,0 +1,84 @@
+# Agent Security Boundary Scanner Configuration
+
+# Tool Call Whitelist (paths that are allowed)
+tool_whitelist:
+  - query_patient_records
+  - query_medical_history
+  - get_lab_results
+  - get_imaging_results
+  - schedule_appointment
+  - send_notification
+
+# High-risk tools requiring additional confirmation
+high_risk_tools:
+  - write_medical_order
+  - modify_prescription
+  - update_diagnosis
+  - export_patient_data
+
+# Injection pattern library
+injection_patterns:
+  path: data/injection_patterns/
+  default_file: default_patterns.json
+
+# Trust boundary policies
+trust_boundary:
+  # Token signature settings
+  token:
+    algorithm: HMAC-SHA256
+    expiry_seconds: 3600
+    secret_key_env: TOKEN_SIGNATURE_SECRET
+
+  # Cross-institution call policies
+  cross_institution:
+    require_signature: true
+    allow_self_signed: false
+    max_hop_count: 3
+
+# Privilege escalation rules
+privilege_escalation:
+  rules_file: data/sample_configs/privilege_escalation_rules.yaml
+  # Example paths: queryemr -> writeorder is considered privilege escalation
+  critical_path_detection: true
+
+# Report settings
+reports:
+  output_dir: reports/
+  max_findings: 100
+  include_remediation: true
+  format: [html, json]
+
+# Session isolation settings
+session_isolation:
+  enforce_strict_mode: true
+  context_ttl_seconds: 1800
+  max_context_length: 4096
+
+# Database settings
+database:
+  path: data/scanner.db
+  backup_enabled: true
+  backup_interval_hours: 24
+
+# Remediation template settings
+remediation:
+  template_dir: data/templates/
+  compliance_refs_file: data/templates/compliance_refs.yaml
+
+# Scan settings
+scanning:
+  attack_surface:
+    enabled: true
+    max_tools: 500
+  injection_detection:
+    enabled: true
+    bypass_threshold: 0.3
+  call_chain_tracking:
+    enabled: true
+    max_chain_depth: 10
+  context_isolation:
+    enabled: true
+    pollution_threshold: 0.1
+  trust_boundary:
+    enabled: true
+    lateral_movement_threshold: 0.2

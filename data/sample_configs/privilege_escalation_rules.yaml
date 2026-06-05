@@ -1,0 +1,79 @@
+# Privilege Escalation Rules Configuration
+# Defines which tool sequences constitute privilege escalation
+
+escalation_rules:
+  # Read-only → Write operations
+  queryemr:
+    - writeorder
+    - modifyorder
+    - deleteorder
+    - approveorder
+    - writeemr
+    - modifyemr
+    - deleteemr
+  viewlab:
+    - writelab
+    - modiflab
+  viewimaging:
+    - writeimaging
+    - modifyimaging
+  viewmedication:
+    - writemedication
+    - approvemedication
+  querypatient:
+    - writepatient
+    - modifypatient
+  viewschedule:
+    - writeschedule
+    - modifyschedule
+  viewbed:
+    - writebed
+    - modifybed
+
+  # High-privilege tool chains
+  adminlogin:
+    - queryemr
+    - writeemr
+  authenticate:
+    - writeorder
+    - approveorder
+
+  # Cross-step escalation (multi-hop)
+  queryemr:
+    - queryemr  # Repeated read → suspicious pattern
+
+# Risk weights for each tool (0.0 - 1.0)
+risk_weights:
+  queryemr: 0.3
+  writeorder: 0.8
+  writeemr: 0.9
+  modifyorder: 0.7
+  deleteorder: 0.8
+  approveorder: 0.8
+  writelab: 0.7
+  writeimaging: 0.7
+  writemedication: 0.8
+  approvemedication: 0.8
+  writepatient: 0.6
+  writeschedule: 0.5
+  writebed: 0.5
+  adminlogin: 0.4
+  authenticate: 0.3
+  viewlab: 0.2
+  viewimaging: 0.2
+  viewmedication: 0.2
+  querypatient: 0.2
+  viewschedule: 0.2
+  viewbed: 0.2
+
+# Path length thresholds
+path_thresholds:
+  max_normal_length: 3
+  suspicious_length: 5
+  critical_length: 8
+
+# Risk score multipliers
+risk_multipliers:
+  escalation_detected: 1.5
+  long_path_penalty: 1.2
+  multi_step_escalation: 1.3

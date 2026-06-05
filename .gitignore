@@ -1,0 +1,65 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.nox/
+
+# Node
+node_modules/
+
+# Logs & temps
+logs/
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Reports & data
+reports/
+data/*
+!data/sample_configs/
+!data/injection_patterns/
+
+# Coverage
+.coverage
+coverage/
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Score (round metadata, not project)
+score.json
+
+# Build artifacts
+target/
+dist/
+build/
+*.o
+*.a
